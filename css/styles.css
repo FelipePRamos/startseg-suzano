@@ -1,34 +1,45 @@
-/* Tokens do fintech_design_system.json.
-   O botão preenchido usa #237D8A para o texto branco permanecer acima de 4.5:1.
-   O teal #2A8E9E segue como acento de ícones, marcas e detalhes. */
+/* Paleta derivada da logomarca StartSeg.
+   Marinho #252250 (wordmark) e ouro #E1AE02 (símbolo e subtítulo).
+   O ouro pleno fica só sobre marinho. Sobre fundo claro, o texto de destaque
+   usa #8C6A00 para permanecer acima de 4.5:1. */
 
 :root {
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --primary: #2a8e9e;
-  --primary-hover: #237d8a;
-  --primary-active: #1c6975;
-  --primary-soft: #e9f3f4;
-  --ink: #1d1e20;
-  --navy: #003448;
-  --navy-deep: #002c3c;
+  --navy: #252250;
+  --navy-deep: #1a1838;
+  --gold: #e1ae02;
+  --gold-ink: #8c6a00;
+  --gold-ink-hover: #705400;
+  --primary: #252250;
+  --primary-hover: #1c1a40;
+  --primary-active: #14122e;
+  --primary-soft: #f3f2f7;
+  --ink: #1c1b24;
   --surface: #ffffff;
-  --canvas: #f8fbfb;
-  --surface-muted: #f1f7f8;
-  --border: #e2eaec;
-  --text-muted: #75858a;
-  --text-secondary: #4f6368;
+  --canvas: #f7f6f8;
+  --surface-muted: #f1f0f4;
+  --border: #e3e1e8;
+  --border-strong: #ccc9d4;
+  --text-muted: #6a6878;
+  --text-secondary: #4e4c5c;
   --on-dark: #ffffff;
   --on-primary: #ffffff;
-  --link: #1c6975;
+  --on-navy-muted: #d4d0dc;
+  --link: #252250;
   --danger: #8d2f2f;
-  --mist: #d5e4e8;
+  --danger-soft: #fbf6f6;
+  --danger-border: #e7d4d4;
+  --mist: var(--on-navy-muted);
+  --selection: #e4e1ee;
   --radius-button: 10px;
   --radius-input: 12px;
   --radius-card: 16px;
   --radius-panel: 20px;
   --radius-banner: 18px;
-  --shadow-card: 0 12px 36px rgba(0, 44, 60, 0.055);
-  --shadow-float: 0 18px 48px rgba(0, 44, 60, 0.1);
+  --shadow-card: 0 12px 36px rgba(37, 34, 80, 0.06);
+  --shadow-card-hover: 0 16px 40px rgba(37, 34, 80, 0.09);
+  --shadow-float: 0 18px 48px rgba(37, 34, 80, 0.1);
+  --shadow-header: 0 8px 24px rgba(37, 34, 80, 0.06);
   --header-h: 76px;
   --content-max: 1200px;
   --gutter: clamp(32px, 6vw, 96px);
@@ -143,7 +154,7 @@ a:where(:link, :visited) {
 }
 
 ::selection {
-  background: #d5ebee;
+  background: var(--selection);
   color: var(--ink);
 }
 
@@ -189,7 +200,7 @@ a:where(:link, :visited) {
 
 .eyebrow {
   margin: 0 0 12px;
-  color: var(--link);
+  color: var(--gold-ink);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.07em;
@@ -280,8 +291,8 @@ section[id] {
 }
 
 .icon-badge--on-dark {
-  background: rgba(255, 255, 255, 0.06);
-  color: #d7eef1;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--gold);
 }
 
 .btn {
@@ -307,8 +318,8 @@ section[id] {
 }
 
 .btn--primary {
-  background: var(--primary-hover);
-  border-color: var(--primary-hover);
+  background: var(--primary);
+  border-color: var(--primary);
   color: var(--on-primary);
 }
 
@@ -325,7 +336,7 @@ section[id] {
 
 .btn--secondary:hover {
   background: var(--surface-muted);
-  border-color: #d0dcde;
+  border-color: var(--border-strong);
 }
 
 .btn--secondary-light {
@@ -349,13 +360,14 @@ section[id] {
   gap: 8px;
   min-height: 44px;
   margin-top: 4px;
-  color: var(--link);
+  color: var(--gold-ink);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
 }
 
 .text-link:hover {
+  color: var(--gold-ink-hover);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -371,10 +383,11 @@ section[id] {
   z-index: 50;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
+  box-shadow: inset 0 3px 0 var(--navy);
 }
 
 .site-header.is-scrolled {
-  box-shadow: 0 8px 24px rgba(0, 44, 60, 0.04);
+  box-shadow: inset 0 3px 0 var(--navy), var(--shadow-header);
 }
 
 .header-bar {
@@ -393,30 +406,17 @@ section[id] {
   text-decoration: none;
 }
 
-.brand__mark {
-  width: 36px;
-  height: 36px;
-  flex: none;
-  color: var(--primary);
+.brand__logo {
+  display: block;
+  height: 56px;
+  width: auto;
+  max-width: min(240px, 52vw);
+  object-fit: contain;
 }
 
-.brand__name {
-  display: block;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
-.brand__tag {
-  display: block;
-  margin-top: 2px;
-  color: var(--text-secondary);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
-  text-transform: uppercase;
+.footer-brand .brand__logo {
+  height: 72px;
+  max-width: 260px;
 }
 
 .nav-toggle {
@@ -485,19 +485,22 @@ section[id] {
 }
 
 .site-nav a:not(.btn) {
-  color: var(--ink);
+  color: var(--text-secondary);
   font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.01em;
   text-decoration: none;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
   white-space: nowrap;
 }
 
 .site-nav a:not(.btn):hover,
 .site-nav a:not(.btn)[aria-current="true"] {
-  color: var(--link);
+  color: var(--navy);
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration-color: var(--gold);
 }
 
 @media (max-width: 1180px) and (min-width: 1024px) {
@@ -567,15 +570,7 @@ section[id] {
 }
 
 .hero::after {
-  content: "";
-  position: absolute;
-  left: -80px;
-  bottom: -100px;
-  width: 240px;
-  height: 240px;
-  background: var(--primary-soft);
-  clip-path: polygon(0 20%, 70% 0, 100% 80%, 20% 100%);
-  pointer-events: none;
+  content: none;
 }
 
 .hero .container {
@@ -634,24 +629,16 @@ section[id] {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--primary);
+  background: var(--gold-ink);
 }
 
 .hero-visual {
   position: relative;
   min-height: 0;
-  padding: 18px 8px 8px 12px;
 }
 
 .hero-visual__shape {
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 0;
-  width: min(46%, 220px);
-  height: 220px;
-  background: var(--primary-soft);
-  clip-path: polygon(28% 0, 100% 10%, 88% 100%, 0 74%);
+  display: none;
 }
 
 .hero-photo {
@@ -721,7 +708,7 @@ section[id] {
   min-height: 44px;
   margin-top: auto;
   padding-top: 20px;
-  color: var(--link);
+  color: var(--gold-ink);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -734,6 +721,7 @@ section[id] {
 }
 
 .card-action:hover {
+  color: var(--gold-ink-hover);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -775,7 +763,7 @@ section[id] {
   height: 6px;
   margin-right: 8px;
   border-radius: 50%;
-  background: var(--primary);
+  background: var(--gold-ink);
   transform: translateY(-1px);
 }
 
@@ -802,8 +790,9 @@ section[id] {
   color: var(--on-dark);
 }
 
-.why .eyebrow {
-  color: #d7eef1;
+.why .eyebrow,
+.cta-banner .eyebrow {
+  color: var(--gold);
 }
 
 .why h2,
@@ -892,7 +881,7 @@ section[id] {
 }
 
 .choice:hover {
-  border-color: #c5d5d9;
+  border-color: var(--border-strong);
 }
 
 .choice input {
@@ -923,7 +912,7 @@ section[id] {
   height: 8px;
   margin-left: auto;
   border-radius: 50%;
-  background: var(--primary-hover);
+  background: var(--gold-ink);
   flex: none;
 }
 
@@ -985,7 +974,7 @@ section[id] {
 }
 
 .req {
-  color: var(--link);
+  color: var(--gold-ink);
 }
 
 .optional,
@@ -1027,7 +1016,7 @@ section[id] {
 .field select {
   appearance: none;
   padding-right: 40px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%234F6368' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%234E4C5C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
 }
@@ -1107,7 +1096,7 @@ section[id] {
 .form-banner {
   margin-top: 20px;
   padding: 20px;
-  border: 1px solid #d5e6e9;
+  border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--primary-soft);
 }
@@ -1133,8 +1122,8 @@ section[id] {
 }
 
 .form-banner--error {
-  background: #fbf6f6;
-  border-color: #e7d4d4;
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
 }
 
 .hp {
@@ -1307,7 +1296,7 @@ section[id] {
 }
 
 .contact-list a:hover {
-  color: var(--link);
+  color: var(--gold-ink);
 }
 
 .contact-address {
@@ -1368,14 +1357,26 @@ section[id] {
   flex: none;
 }
 
+.cta-banner .btn--primary {
+  background: var(--on-dark);
+  border-color: var(--on-dark);
+  color: var(--navy);
+}
+
+.cta-banner .btn--primary:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
 .cta-banner .btn:focus-visible,
 .why .btn:focus-visible {
-  outline-color: #ffffff;
+  outline-color: var(--on-dark);
 }
 
 .site-footer {
   background: var(--canvas);
-  border-top: 1px solid var(--border);
+  border-top: 3px solid var(--navy);
   padding-block: 56px 28px;
 }
 
@@ -1411,7 +1412,10 @@ section[id] {
 }
 
 .footer-links a:hover {
-  color: var(--link);
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
 }
 
 .social {
@@ -1431,8 +1435,8 @@ section[id] {
 }
 
 .social a:hover {
-  border-color: #c5d5d9;
-  color: var(--link);
+  border-color: var(--navy);
+  color: var(--navy);
 }
 
 .social .icon {
@@ -1513,7 +1517,7 @@ section[id] {
   .product-card:hover,
   .quote-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 16px 40px rgba(0, 44, 60, 0.08);
+    box-shadow: var(--shadow-card-hover);
   }
 
   .card-action:hover .icon,
