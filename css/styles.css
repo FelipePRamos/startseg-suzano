@@ -667,7 +667,6 @@ section[id] {
 }
 
 .product-grid,
-.testimonial-grid,
 .why-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -675,7 +674,6 @@ section[id] {
 }
 
 .product-card,
-.quote-card,
 .form-card,
 .about-panel {
   border: 1px solid var(--border);
@@ -1134,47 +1132,6 @@ section[id] {
   clip: rect(0, 0, 0, 0);
 }
 
-.testimonials {
-  background: var(--surface);
-}
-
-.quote-card {
-  display: flex;
-  flex-direction: column;
-  min-height: 100%;
-  padding: 32px;
-  border-radius: var(--radius-card);
-}
-
-.quote-card .eyebrow {
-  margin-bottom: 16px;
-}
-
-.quote-card blockquote p {
-  color: var(--ink);
-  font-size: 17px;
-  letter-spacing: -0.02em;
-  line-height: 1.45;
-}
-
-.quote-card footer {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: auto;
-  padding-top: 24px;
-}
-
-.quote-card cite {
-  font-style: normal;
-  font-weight: 600;
-}
-
-.quote-card footer span {
-  color: var(--text-secondary);
-  font-size: 13px;
-}
-
 .faq {
   background: var(--canvas);
 }
@@ -1514,8 +1471,7 @@ section[id] {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .product-card:hover,
-  .quote-card:hover {
+  .product-card:hover {
     transform: translateY(-3px);
     box-shadow: var(--shadow-card-hover);
   }
@@ -1547,7 +1503,6 @@ section[id] {
   }
 
   .product-grid,
-  .testimonial-grid,
   .why-grid,
   .feature-row {
     grid-template-columns: 1fr 1fr;
@@ -1596,7 +1551,6 @@ section[id] {
   }
 
   .product-grid,
-  .testimonial-grid,
   .why-grid,
   .feature-row,
   .choice-grid,
@@ -1607,7 +1561,6 @@ section[id] {
   }
 
   .product-card,
-  .quote-card,
   .about-panel,
   .form-card,
   .why-card {
