@@ -72,7 +72,6 @@
 
     const alertBox = document.getElementById("contato-alerta");
     const statusBox = document.getElementById("contato-status");
-    const submit = form.querySelector("[type='submit'] span");
 
     form.addEventListener("input", function (event) {
       const field = event.target;
@@ -115,50 +114,19 @@
       }
 
       if (errors.length) {
-        alertBox.innerHTML = "<p>Revise os campos destacados para continuar. Nenhum dado foi enviado.</p>";
+        alertBox.innerHTML = "<p>Revise os campos destacados para continuar. O WhatsApp não foi aberto.</p>";
         errors[0].focus();
         return;
       }
 
       const payload = collect(form);
-      const endpoint = (app.config.contactEndpoint || "").trim();
-      if (!endpoint) {
-        fillStatus(
-          statusBox,
-          "Mensagem conferida, envio ainda não configurado",
-          "O formulário está pronto, mas nenhum serviço foi definido para receber este contato. Nada foi enviado a um servidor. Você pode seguir pelo WhatsApp.",
-          app.whatsappUrl(payload.message)
-        );
-        return;
-      }
-
-      const button = form.querySelector("[type='submit']");
-      button.disabled = true;
-      button.setAttribute("aria-busy", "true");
-      if (submit) submit.textContent = "Enviando…";
-      const result = await app.forms.post(endpoint, payload.body);
-      button.disabled = false;
-      button.removeAttribute("aria-busy");
-      if (submit) submit.textContent = "Enviar mensagem";
-
-      if (result.status === "ok") {
-        fillStatus(
-          statusBox,
-          "Mensagem recebida",
-          "O contato foi enviado ao serviço configurado. Vamos retornar no horário comercial.",
-          ""
-        );
-        form.reset();
-        return;
-      }
-
+      const url = app.whatsappUrl(payload.message);
+      window.open(url, "_blank", "noopener,noreferrer");
       fillStatus(
         statusBox,
-        result.status === "network" ? "Sem confirmação do servidor" : "O servidor não aceitou o envio",
-        result.status === "network"
-          ? "Não foi possível concluir o envio. Nada indica que a mensagem tenha sido recebida. Tente de novo ou continue pelo WhatsApp."
-          : "A mensagem não foi confirmada. Tente de novo ou fale pelo WhatsApp.",
-        app.whatsappUrl(payload.message)
+        "WhatsApp aberto",
+        "A mensagem foi montada com os dados preenchidos. Envie a conversa no WhatsApp para concluir o contato. Nada foi enviado a um servidor.",
+        url
       );
     });
   };

@@ -27,6 +27,25 @@
     return digits.slice(0, 5) + "-" + digits.slice(5);
   }
 
+  function formatPlate(value) {
+    const raw = String(value || "")
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, "")
+      .slice(0, 7);
+    if (/^[A-Z]{0,3}\d{0,4}$/.test(raw) && raw.length > 3) {
+      return raw.slice(0, 3) + "-" + raw.slice(3);
+    }
+    return raw;
+  }
+
+  function plateMessage(value) {
+    const raw = String(value || "")
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, "");
+    if (/^[A-Z]{3}\d{4}$/.test(raw) || /^[A-Z]{3}\d[A-Z]\d{2}$/.test(raw)) return "";
+    return "Informe a placa no formato ABC-1234 ou ABC1D23.";
+  }
+
   function todayISO() {
     const now = new Date();
     const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
@@ -137,6 +156,8 @@
     onlyDigits: onlyDigits,
     formatPhone: formatPhone,
     formatCep: formatCep,
+    formatPlate: formatPlate,
+    plateMessage: plateMessage,
     todayISO: todayISO,
     setError: setError,
     clearErrors: clearErrors,

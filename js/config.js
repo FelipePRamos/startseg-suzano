@@ -4,18 +4,16 @@
  * whatsappNumber: DDI + DDD + número, apenas dígitos.
  * Exemplo: 5511999998888
  *
- * quoteEndpoint e contactEndpoint ficam vazios até existir backend
- * ou serviço de formulário. Sem URL, o site valida os campos e não
- * simula um envio bem-sucedido.
- * Exemplo: "https://api.seudominio.com.br/cotacao"
+ * Os formulários abrem o WhatsApp com a mensagem pronta.
+ * Não há envio para API nem para servidor.
  *
  * companyName deve permanecer alinhado ao texto das páginas.
  */
 window.StartSeg = {
   config: {
     companyName: "StartSeg",
-    whatsappNumber: "5511970000000",
-    whatsappDisplay: "(11) 97000-0000",
+    whatsappNumber: "5511940362012",
+    whatsappDisplay: "(11) 94036-2012",
     phoneDisplay: "(11) 4000-0000",
     phoneTel: "+551140000000",
     email: "contato@startseg.com.br",

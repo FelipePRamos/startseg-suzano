@@ -1,26 +1,28 @@
 (function (app) {
+  const intents = {
+    automoto: "cotacao",
+    residencial: "cotacao",
+    empresarial: "cotacao",
+    "plano-saude": "cotacao",
+    cartao: "informacoes"
+  };
+
   const categories = {
-    auto: [
-      { name: "veiculo", label: "Marca e modelo", empty: "Informe a marca e o modelo.", placeholder: "Ex.: Honda Civic", full: true },
-      { name: "ano", label: "Ano do veículo", empty: "Informe o ano do veículo.", mask: "year", validate: "year", inputmode: "numeric", maxlength: 4 },
-      { name: "cep", label: "CEP", empty: "Informe o CEP.", mask: "cep", validate: "cep", inputmode: "numeric", autocomplete: "postal-code", placeholder: "00000-000", hint: "Onde o veículo costuma ficar." }
-    ],
-    vida: [
-      { name: "idade", label: "Idade", empty: "Informe a idade.", mask: "digits", maxdigits: 3, validate: "age", min: 0, max: 110, inputmode: "numeric", full: true },
+    automoto: [
       {
-        name: "cobertura",
-        label: "Cobertura desejada",
+        name: "tipo_veiculo",
+        label: "Veículo",
         type: "select",
-        empty: "Selecione a cobertura desejada.",
-        full: true,
+        empty: "Selecione se é carro ou motocicleta.",
         options: [
-          { value: "orientacao", label: "Quero orientação da corretora" },
-          { value: "ate-100", label: "Até R$ 100 mil" },
-          { value: "100-300", label: "De R$ 100 mil a R$ 300 mil" },
-          { value: "300-500", label: "De R$ 300 mil a R$ 500 mil" },
-          { value: "acima-500", label: "Acima de R$ 500 mil" }
+          { value: "carro", label: "Carro" },
+          { value: "moto", label: "Motocicleta" }
         ]
-      }
+      },
+      { name: "veiculo", label: "Marca e modelo", empty: "Informe a marca e o modelo.", placeholder: "Ex.: Honda Civic ou CG 160" },
+      { name: "placa", label: "Placa", empty: "Informe a placa do veículo.", mask: "plate", validate: "plate", maxlength: 8, autocapitalize: "characters", placeholder: "ABC1D23", hint: "Placa antiga ABC-1234 ou Mercosul ABC1D23." },
+      { name: "ano", label: "Ano do veículo", empty: "Informe o ano do veículo.", mask: "year", validate: "year", inputmode: "numeric", maxlength: 4 },
+      { name: "cep", label: "CEP", empty: "Informe o CEP.", mask: "cep", validate: "cep", inputmode: "numeric", autocomplete: "postal-code", placeholder: "00000-000", hint: "Onde o veículo costuma ficar.", full: true }
     ],
     residencial: [
       {
@@ -36,22 +38,6 @@
         ]
       },
       { name: "cep", label: "CEP", empty: "Informe o CEP do imóvel.", mask: "cep", validate: "cep", inputmode: "numeric", autocomplete: "postal-code", placeholder: "00000-000" }
-    ],
-    saude: [
-      { name: "idade", label: "Idade", empty: "Informe a idade.", mask: "digits", maxdigits: 3, validate: "age", min: 0, max: 110, inputmode: "numeric" },
-      { name: "pessoas", label: "Quantidade de pessoas", empty: "Informe quantas pessoas entram no plano.", mask: "digits", maxdigits: 2, validate: "people", inputmode: "numeric" },
-      {
-        name: "tipo_plano",
-        label: "Tipo de plano",
-        type: "select",
-        empty: "Selecione o tipo de plano.",
-        full: true,
-        options: [
-          { value: "individual", label: "Individual" },
-          { value: "familiar", label: "Familiar" },
-          { value: "empresarial", label: "Empresarial" }
-        ]
-      }
     ],
     empresarial: [
       { name: "empresa", label: "Nome da empresa", empty: "Informe o nome da empresa.", full: true, autocomplete: "organization" },
@@ -70,31 +56,34 @@
         ]
       }
     ],
-    pet: [
+    "plano-saude": [
+      { name: "idade", label: "Idade", empty: "Informe a idade.", mask: "digits", maxdigits: 3, validate: "age", min: 0, max: 110, inputmode: "numeric" },
+      { name: "pessoas", label: "Quantidade de pessoas", empty: "Informe quantas pessoas entram no plano.", mask: "digits", maxdigits: 2, validate: "people", inputmode: "numeric" },
       {
-        name: "tipo_pet",
-        label: "Tipo do pet",
+        name: "tipo_plano",
+        label: "Tipo de plano",
         type: "select",
-        empty: "Selecione o tipo do pet.",
+        empty: "Selecione o tipo de plano.",
+        full: true,
         options: [
-          { value: "cao", label: "Cão" },
-          { value: "gato", label: "Gato" },
-          { value: "ave", label: "Ave" },
-          { value: "outro", label: "Outro" }
+          { value: "individual", label: "Individual" },
+          { value: "familiar", label: "Familiar" },
+          { value: "empresarial", label: "Empresarial" }
+        ]
+      }
+    ],
+    cartao: [
+      {
+        name: "abrangencia",
+        label: "Para quem é o cartão",
+        type: "select",
+        empty: "Selecione para quem é o cartão.",
+        options: [
+          { value: "individual", label: "Individual" },
+          { value: "familiar", label: "Familiar" }
         ]
       },
-      { name: "raca", label: "Raça", empty: "Informe a raça.", placeholder: "Ex.: sem raça definida" },
-      { name: "idade_pet", label: "Idade do pet", empty: "Informe a idade do pet.", mask: "digits", maxdigits: 2, validate: "petAge", inputmode: "numeric", hint: "Em anos.", full: true }
-    ],
-    viagem: [
-      { name: "destino", label: "Destino", empty: "Informe o destino da viagem.", full: true, placeholder: "Cidade ou país" },
-      { name: "ida", label: "Data de ida", type: "date", empty: "Informe a data de ida.", validate: "futureDate" },
-      { name: "volta", label: "Data de volta", type: "date", empty: "Informe a data de volta.", validate: "returnDate" }
-    ],
-    moto: [
-      { name: "veiculo", label: "Marca e modelo", empty: "Informe a marca e o modelo da moto.", placeholder: "Ex.: Honda CG 160", full: true },
-      { name: "ano", label: "Ano", empty: "Informe o ano da moto.", mask: "year", validate: "year", inputmode: "numeric", maxlength: 4 },
-      { name: "cep", label: "CEP", empty: "Informe o CEP.", mask: "cep", validate: "cep", inputmode: "numeric", autocomplete: "postal-code", placeholder: "00000-000" }
+      { name: "pessoas", label: "Quantidade de pessoas", empty: "Informe quantas pessoas serão incluídas.", mask: "digits", maxdigits: 2, validate: "people", inputmode: "numeric" }
     ]
   };
 
@@ -112,6 +101,7 @@
       field.min !== undefined ? 'data-min="' + field.min + '"' : "",
       field.max !== undefined ? 'data-max="' + field.max + '"' : "",
       field.placeholder ? 'placeholder="' + app.forms.escapeHtml(field.placeholder) + '"' : "",
+      field.autocapitalize ? 'autocapitalize="' + field.autocapitalize + '"' : "",
       field.autocomplete ? 'autocomplete="' + field.autocomplete + '"' : "",
       field.inputmode ? 'inputmode="' + field.inputmode + '"' : "",
       field.maxlength ? 'maxlength="' + field.maxlength + '"' : "",
@@ -173,6 +163,7 @@
     if (field.type === "email" && !app.forms.isEmail(value)) return "Informe um e-mail válido.";
     if (field.dataset.mask === "phone") return app.forms.phoneMessage(value);
 
+    if (field.dataset.validate === "plate") return app.forms.plateMessage(value);
     if (field.dataset.validate === "year") return app.forms.yearMessage(value);
     if (field.dataset.validate === "cep" && !/^\d{5}-\d{3}$/.test(value)) {
       return "Informe um CEP no formato 00000-000.";
@@ -217,7 +208,11 @@
     details.hidden = false;
     const radio = selectedRadio(form);
     note.hidden = false;
-    note.textContent = "Você está cotando " + categoryLabel(radio) + ". Os campos abaixo são desta categoria.";
+    const intent = intents[id] || "cotacao";
+    note.textContent =
+      (intent === "informacoes" ? "Você está pedindo informações sobre " : "Você está cotando ") +
+      categoryLabel(radio) +
+      ". Os campos abaixo são desta solução.";
   }
 
   function validate(form) {
@@ -229,7 +224,7 @@
 
     if (!radio) {
       groupError.hidden = false;
-      groupError.textContent = "Selecione o tipo de seguro.";
+      groupError.textContent = "Selecione uma solução.";
       fieldset.setAttribute("aria-invalid", "true");
       const firstRadio = form.querySelector("input[name='categoria']");
       if (firstRadio) found.push(firstRadio);
@@ -279,11 +274,15 @@
         if (!value) return;
         const labelEl = form.querySelector("label[for='" + field.id + "']");
         const fieldLabel = labelEl && labelEl.childNodes[0] ? labelEl.childNodes[0].textContent.trim() : field.name;
-        lines.push(fieldLabel + ": " + value);
+        let shown = value;
+        if (field.tagName === "SELECT" && field.selectedIndex >= 0) {
+          shown = field.options[field.selectedIndex].textContent.trim();
+        }
+        lines.push(fieldLabel + ": " + shown);
       });
 
     return {
-      message: app.quoteMessage(label, lines),
+      message: app.quoteMessage(label, lines, intents[radio.value]),
       body: {
         formulario: "cotacao",
         categoria: radio.value,
@@ -318,7 +317,6 @@
     const details = document.getElementById("cotacao-detalhes");
     const alertBox = document.getElementById("cotacao-alerta");
     const statusBox = document.getElementById("cotacao-status");
-    const submit = form.querySelector("[type='submit'] span");
 
     form.addEventListener("change", function (event) {
       if (event.target.name !== "categoria") return;
@@ -343,6 +341,7 @@
       if (!field || !field.dataset) return;
       if (field.dataset.mask === "phone") field.value = app.forms.formatPhone(field.value);
       if (field.dataset.mask === "cep") field.value = app.forms.formatCep(field.value);
+      if (field.dataset.mask === "plate") field.value = app.forms.formatPlate(field.value);
       if (field.dataset.mask === "year" || field.dataset.mask === "digits") {
         const max = Number(field.dataset.maxdigits || field.maxLength || 4);
         field.value = app.forms.onlyDigits(field.value).slice(0, max);
@@ -363,56 +362,19 @@
 
       const errors = validate(form);
       if (errors.length) {
-        alertBox.innerHTML = "<p>Revise os campos destacados para continuar. Nenhum dado foi enviado.</p>";
+        alertBox.innerHTML = "<p>Revise os campos destacados para continuar. O WhatsApp não foi aberto.</p>";
         errors[0].focus();
         return;
       }
 
       const payload = collect(form);
-      const endpoint = (app.config.quoteEndpoint || "").trim();
-
-      if (!endpoint) {
-        fillStatus(
-          statusBox,
-          "Dados conferidos, envio ainda não configurado",
-          "O formulário está pronto, mas nenhum serviço foi definido para receber esta cotação. Nada foi enviado a um servidor. Você pode seguir com os mesmos dados pelo WhatsApp.",
-          app.whatsappUrl(payload.message)
-        );
-        return;
-      }
-
-      const button = form.querySelector("[type='submit']");
-      button.disabled = true;
-      button.setAttribute("aria-busy", "true");
-      if (submit) submit.textContent = "Enviando…";
-
-      const result = await app.forms.post(endpoint, payload.body);
-
-      button.disabled = false;
-      button.removeAttribute("aria-busy");
-      if (submit) submit.textContent = "Enviar solicitação";
-
-      if (result.status === "ok") {
-        fillStatus(
-          statusBox,
-          "Solicitação recebida",
-          "A cotação foi enviada ao serviço configurado. Um consultor retorna no contato informado.",
-          ""
-        );
-        form.reset();
-        details.hidden = true;
-        document.getElementById("cotacao-selecao").hidden = true;
-        document.getElementById("campos-especificos").innerHTML = "";
-        return;
-      }
-
+      const url = app.whatsappUrl(payload.message);
+      window.open(url, "_blank", "noopener,noreferrer");
       fillStatus(
         statusBox,
-        result.status === "network" ? "Sem confirmação do servidor" : "O servidor não aceitou o envio",
-        result.status === "network"
-          ? "Não foi possível concluir o envio. Nada indica que a cotação tenha sido recebida. Tente de novo ou continue pelo WhatsApp."
-          : "A solicitação não foi confirmada. Revise os dados ou fale pelo WhatsApp.",
-        app.whatsappUrl(payload.message)
+        "WhatsApp aberto",
+        "A mensagem foi montada com os dados preenchidos. Envie a conversa no WhatsApp para concluir o pedido. Nada foi enviado a um servidor.",
+        url
       );
     });
 
