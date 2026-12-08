@@ -14,10 +14,8 @@ window.StartSeg = {
     companyName: "StartSeg",
     whatsappNumber: "5511940362012",
     whatsappDisplay: "(11) 94036-2012",
-    phoneDisplay: "(11) 4000-0000",
-    phoneTel: "+551140000000",
     email: "contato@startseg.com.br",
-    addressLines: ["Rua Exemplo, 100 — Centro", "Suzano/SP — CEP 08600-000"],
+    cnpj: "44.176.117/0001-04",
     quoteEndpoint: "",
     contactEndpoint: "",
     social: [

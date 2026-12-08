@@ -78,7 +78,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 92px;
+  scroll-padding-top: calc(var(--header-h) + 12px);
   text-size-adjust: 100%;
 }
 
@@ -250,10 +250,6 @@ h3 {
 
 .section-head .lede {
   margin-top: 16px;
-}
-
-section[id] {
-  scroll-margin-top: 92px;
 }
 
 .icon {
@@ -933,7 +929,7 @@ section[id] {
 }
 
 #cotacao-detalhes {
-  scroll-margin-top: 100px;
+  scroll-margin-top: 12px;
 }
 
 .step-label {
@@ -1428,6 +1424,35 @@ section[id] {
 .footer-disclaimer {
   max-width: 72ch;
   margin-top: 16px;
+}
+
+.whatsapp-float {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(18, 110, 60, 0.28);
+}
+
+.whatsapp-float:hover {
+  background: #1ebe5a;
+}
+
+.whatsapp-float:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+
+.whatsapp-float .icon {
+  width: 32px;
+  height: 32px;
 }
 
 .legal-page {
