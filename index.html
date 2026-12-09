@@ -55,9 +55,9 @@
     <section class="hero" id="inicio" aria-labelledby="hero-titulo">
       <div class="container hero-grid">
         <div class="hero__copy">
-          <p class="eyebrow">Corretora de seguros</p>
-          <h1 id="hero-titulo">Proteção clara para o que importa.</h1>
-          <p class="lede">A StartSeg, em Suzano, ajuda você a comparar coberturas e contratar seguros com orientação próxima — do primeiro contato à renovação.</p>
+          <p class="eyebrow">StartSeg Fr. Suzano</p>
+          <h1 id="hero-titulo">Seguros e plano de saúde em Suzano.</h1>
+          <p class="lede">Auto, moto, casa, empresa, plano de saúde e cartão de benefícios. A corretora compara as opções e explica a diferença antes da contratação.</p>
           <div class="hero-actions">
             <a class="btn btn--primary" href="#cotacao">
               Solicitar cotação
@@ -69,11 +69,13 @@
             Prefere falar agora? Chamar no WhatsApp
             <svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg>
           </a>
-          <ul class="proof">
-            <li>Atendimento humano</li>
-            <li>Conversa sem compromisso</li>
-            <li>Apoio na renovação</li>
-          </ul>
+          <nav class="hero-links" aria-label="Soluções">
+            <a href="#seguro-auto-moto">Auto e moto</a>
+            <a href="#seguro-residencial">Residencial</a>
+            <a href="#seguro-empresarial">Empresarial</a>
+            <a href="#plano-saude">Plano de saúde</a>
+            <a href="#cartao-beneficios">Cartão de benefícios</a>
+          </nav>
         </div>
         <div class="hero-visual">
           <div class="hero-visual__shape" aria-hidden="true"></div>
@@ -139,34 +141,100 @@
         </header>
         <div class="product-grid">
           <article class="product-card" id="seguro-auto-moto">
-            <div class="icon-badge" aria-hidden="true"><svg class="icon"><use href="#i-vehicles"></use></svg></div>
-            <h3>Seguro Auto e Moto</h3>
-            <p>Proteção para seu carro ou motocicleta, com soluções de seguros adequadas às suas necessidades.</p>
-            <a class="card-action" data-quote="automoto" data-intent="cotacao" data-label="Seguro Auto e Moto" href="https://wa.me/5511940362012?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20StartSeg%20e%20quero%20uma%20cota%C3%A7%C3%A3o%20de%20Seguro%20Auto%20e%20Moto.">Solicitar cotação<span class="sr-only"> pelo WhatsApp</span><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg></a>
+            <div class="product-card__intro">
+              <div class="icon-badge" aria-hidden="true"><svg class="icon"><use href="#i-vehicles"></use></svg></div>
+              <h3>Seguro Auto e Moto</h3>
+              <p>Proteção para seu carro ou motocicleta, com soluções de seguros adequadas às suas necessidades.</p>
+              <a class="card-action" data-quote="automoto" data-intent="cotacao" data-label="Seguro Auto e Moto" href="https://wa.me/5511940362012?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20StartSeg%20e%20quero%20uma%20cota%C3%A7%C3%A3o%20de%20Seguro%20Auto%20e%20Moto.">Solicitar cotação<span class="sr-only"> pelo WhatsApp</span><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg></a>
+            </div>
+            <ul class="partner-logos" aria-label="Seguradoras de auto e moto">
+              <li><img src="img/PortoSeguro.jpeg" alt="Porto Seguro" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/AzulSeguros.jpeg" alt="Azul Seguros" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Aliro.jpeg" alt="Aliro" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Youse.jpeg" alt="Youse" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Suhai.jpeg" alt="Suhai Seguradora" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Allianz.jpeg" alt="Allianz" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/HDI.jpeg" alt="HDI Seguros" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/TokioMarine.jpeg" alt="Tokio Marine" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Mapfre.jpeg" alt="Mapfre" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Bradesco.jpeg" alt="Bradesco Seguros" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Yelum.jpeg" alt="Yelum" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Zurich.jpeg" alt="Zurich" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Itau.jpeg" alt="Itaú Seguros" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/AllSeg.jpeg" alt="Allseg Seguradora" width="160" height="48" loading="lazy" decoding="async" /></li>
+            </ul>
           </article>
           <article class="product-card" id="seguro-residencial">
-            <div class="icon-badge" aria-hidden="true"><svg class="icon"><use href="#i-home"></use></svg></div>
-            <h3>Seguro Residencial</h3>
-            <p>Proteção para seu imóvel e patrimônio, proporcionando mais segurança e tranquilidade para sua família.</p>
-            <a class="card-action" data-quote="residencial" data-intent="cotacao" data-label="Seguro Residencial" href="https://wa.me/5511940362012?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20StartSeg%20e%20quero%20uma%20cota%C3%A7%C3%A3o%20de%20Seguro%20Residencial.">Solicitar cotação<span class="sr-only"> pelo WhatsApp</span><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg></a>
+            <div class="product-card__intro">
+              <div class="icon-badge" aria-hidden="true"><svg class="icon"><use href="#i-home"></use></svg></div>
+              <h3>Seguro Residencial</h3>
+              <p>Proteção para seu imóvel e patrimônio, proporcionando mais segurança e tranquilidade para sua família.</p>
+              <a class="card-action" data-quote="residencial" data-intent="cotacao" data-label="Seguro Residencial" href="https://wa.me/5511940362012?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20StartSeg%20e%20quero%20uma%20cota%C3%A7%C3%A3o%20de%20Seguro%20Residencial.">Solicitar cotação<span class="sr-only"> pelo WhatsApp</span><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg></a>
+            </div>
+            <ul class="partner-logos" aria-label="Seguradoras residenciais">
+              <li><img src="img/PortoSeguro.jpeg" alt="Porto Seguro" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Allianz.jpeg" alt="Allianz" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/HDI.jpeg" alt="HDI Seguros" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/TokioMarine.jpeg" alt="Tokio Marine" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Mapfre.jpeg" alt="Mapfre" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Bradesco.jpeg" alt="Bradesco Seguros" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Yelum.jpeg" alt="Yelum" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Zurich.jpeg" alt="Zurich" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Itau.jpeg" alt="Itaú Seguros" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/AllSeg.jpeg" alt="Allseg Seguradora" width="160" height="48" loading="lazy" decoding="async" /></li>
+            </ul>
           </article>
           <article class="product-card" id="seguro-empresarial">
-            <div class="icon-badge" aria-hidden="true"><svg class="icon"><use href="#i-case"></use></svg></div>
-            <h3>Seguro Empresarial</h3>
-            <p>Soluções de proteção para empresas de diferentes portes e segmentos, garantindo mais tranquilidade para o seu negócio.</p>
-            <a class="card-action" data-quote="empresarial" data-intent="cotacao" data-label="Seguro Empresarial" href="https://wa.me/5511940362012?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20StartSeg%20e%20quero%20uma%20cota%C3%A7%C3%A3o%20de%20Seguro%20Empresarial.">Solicitar cotação<span class="sr-only"> pelo WhatsApp</span><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg></a>
+            <div class="product-card__intro">
+              <div class="icon-badge" aria-hidden="true"><svg class="icon"><use href="#i-case"></use></svg></div>
+              <h3>Seguro Empresarial</h3>
+              <p>Soluções de proteção para empresas de diferentes portes e segmentos, garantindo mais tranquilidade para o seu negócio.</p>
+              <a class="card-action" data-quote="empresarial" data-intent="cotacao" data-label="Seguro Empresarial" href="https://wa.me/5511940362012?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20StartSeg%20e%20quero%20uma%20cota%C3%A7%C3%A3o%20de%20Seguro%20Empresarial.">Solicitar cotação<span class="sr-only"> pelo WhatsApp</span><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg></a>
+            </div>
+            <ul class="partner-logos" aria-label="Seguradoras empresariais">
+              <li><img src="img/PortoSeguro.jpeg" alt="Porto Seguro" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Allianz.jpeg" alt="Allianz" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/TokioMarine.jpeg" alt="Tokio Marine" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Mapfre.jpeg" alt="Mapfre" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Bradesco.jpeg" alt="Bradesco Seguros" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Zurich.jpeg" alt="Zurich" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Yelum.jpeg" alt="Yelum" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/MSIG.jpeg" alt="MSIG" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/HDI.jpeg" alt="HDI Seguros" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Itau.jpeg" alt="Itaú Seguros" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/AllSeg.jpeg" alt="Allseg Seguradora" width="160" height="48" loading="lazy" decoding="async" /></li>
+            </ul>
           </article>
           <article class="product-card" id="plano-saude">
-            <div class="icon-badge" aria-hidden="true"><svg class="icon"><use href="#i-health"></use></svg></div>
-            <h3>Plano de Saúde</h3>
-            <p>Soluções em planos de saúde individuais, familiares e empresariais, de acordo com suas necessidades.</p>
-            <a class="card-action" data-quote="plano-saude" data-intent="cotacao" data-label="Plano de Saúde" href="https://wa.me/5511940362012?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20StartSeg%20e%20quero%20uma%20cota%C3%A7%C3%A3o%20de%20Plano%20de%20Sa%C3%BAde.">Solicitar cotação<span class="sr-only"> pelo WhatsApp</span><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg></a>
+            <div class="product-card__intro">
+              <div class="icon-badge" aria-hidden="true"><svg class="icon"><use href="#i-health"></use></svg></div>
+              <h3>Plano de Saúde</h3>
+              <p>Soluções em planos de saúde individuais, familiares e empresariais, de acordo com suas necessidades.</p>
+              <a class="card-action" data-quote="plano-saude" data-intent="cotacao" data-label="Plano de Saúde" href="https://wa.me/5511940362012?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20StartSeg%20e%20quero%20uma%20cota%C3%A7%C3%A3o%20de%20Plano%20de%20Sa%C3%BAde.">Solicitar cotação<span class="sr-only"> pelo WhatsApp</span><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg></a>
+            </div>
+            <ul class="partner-logos" aria-label="Planos de saúde">
+              <li><img src="img/Amil.jpeg" alt="Amil" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/HapVida.jpeg" alt="Hapvida" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Alice.jpeg" alt="Alice" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/BradescoSaude.jpeg" alt="Bradesco Saúde" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/SulAmeriaSaude.jpeg" alt="SulAmérica Saúde" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/PortoSeguroSaude.jpeg" alt="Porto Saúde" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Transmontano.jpeg" alt="Trasmontano Saúde" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/GS.jpeg" alt="GS Garantia de Saúde" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Plena.jpeg" alt="Plena Saúde" width="160" height="48" loading="lazy" decoding="async" /></li>
+            </ul>
           </article>
           <article class="product-card" id="cartao-beneficios">
-            <div class="icon-badge" aria-hidden="true"><svg class="icon"><use href="#i-card"></use></svg></div>
-            <h3>Cartão de Benefícios Saúde e Funeral</h3>
-            <p>Acesso a benefícios na área da saúde e assistência funeral, proporcionando cuidado, economia e tranquilidade para você e sua família.</p>
-            <a class="card-action" data-quote="cartao" data-intent="informacoes" data-label="Cartão de Benefícios Saúde e Funeral" href="https://wa.me/5511940362012?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20StartSeg%20e%20quero%20informa%C3%A7%C3%B5es%20sobre%20o%20Cart%C3%A3o%20de%20Benef%C3%ADcios%20Sa%C3%BAde%20e%20Funeral.">Solicitar informações<span class="sr-only"> pelo WhatsApp</span><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg></a>
+            <div class="product-card__intro">
+              <div class="icon-badge" aria-hidden="true"><svg class="icon"><use href="#i-card"></use></svg></div>
+              <h3>Cartão de Benefícios Saúde e Funeral</h3>
+              <p>Acesso a benefícios na área da saúde e assistência funeral, proporcionando cuidado, economia e tranquilidade para você e sua família.</p>
+              <a class="card-action" data-quote="cartao" data-intent="informacoes" data-label="Cartão de Benefícios Saúde e Funeral" href="https://wa.me/5511940362012?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20StartSeg%20e%20quero%20informa%C3%A7%C3%B5es%20sobre%20o%20Cart%C3%A3o%20de%20Benef%C3%ADcios%20Sa%C3%BAde%20e%20Funeral.">Solicitar informações<span class="sr-only"> pelo WhatsApp</span><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg></a>
+            </div>
+            <ul class="partner-logos" aria-label="Cartões de benefícios">
+              <li><img src="img/vrbeneficios.jpeg" alt="VR Benefícios" width="160" height="48" loading="lazy" decoding="async" /></li>
+              <li><img src="img/Ageplan.jpeg" alt="Multiplanos Ageplan" width="160" height="48" loading="lazy" decoding="async" /></li>
+            </ul>
           </article>
         </div>
       </div>

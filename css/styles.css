@@ -40,7 +40,7 @@
   --shadow-card-hover: 0 16px 40px rgba(37, 34, 80, 0.09);
   --shadow-float: 0 18px 48px rgba(37, 34, 80, 0.1);
   --shadow-header: 0 8px 24px rgba(37, 34, 80, 0.06);
-  --header-h: 76px;
+  --header-h: 84px;
   --content-max: 1200px;
   --gutter: clamp(32px, 6vw, 96px);
   --section-y: 96px;
@@ -404,15 +404,15 @@ h3 {
 
 .brand__logo {
   display: block;
-  height: 56px;
+  height: 64px;
   width: auto;
-  max-width: min(240px, 52vw);
+  max-width: min(280px, 58vw);
   object-fit: contain;
 }
 
 .footer-brand .brand__logo {
-  height: 72px;
-  max-width: 260px;
+  height: 84px;
+  max-width: 300px;
 }
 
 .nav-toggle {
@@ -602,30 +602,27 @@ h3 {
   margin-top: 32px;
 }
 
-.proof {
+.hero-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
-  margin-top: 28px;
-  padding-top: 22px;
+  gap: 8px 18px;
+  margin-top: 20px;
+  padding-top: 20px;
   border-top: 1px solid var(--border);
 }
 
-.proof li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.hero-links a {
   color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.proof li::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--gold-ink);
+.hero-links a:hover {
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
 }
 
 .hero-visual {
@@ -662,11 +659,16 @@ h3 {
   background: var(--surface);
 }
 
-.product-grid,
 .why-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
 }
 
 .product-card,
@@ -678,12 +680,46 @@ h3 {
 }
 
 .product-card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+  gap: 28px 40px;
+  align-items: center;
   min-height: 100%;
   padding: 32px;
   border-radius: var(--radius-card);
   transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+}
+
+.product-card__intro {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.partner-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partner-logos li {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 58px;
+  padding: 6px 8px;
+}
+
+.partner-logos img {
+  display: block;
+  max-width: 100%;
+  max-height: 40px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
 .product-card h3 {
@@ -1527,10 +1563,14 @@ h3 {
     grid-template-columns: 1fr;
   }
 
-  .product-grid,
   .why-grid,
   .feature-row {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .product-card {
+    grid-template-columns: 1fr;
+    align-items: start;
   }
 
   .choice-grid {
@@ -1575,7 +1615,6 @@ h3 {
     width: 100%;
   }
 
-  .product-grid,
   .why-grid,
   .feature-row,
   .choice-grid,
