@@ -386,6 +386,18 @@ h3 {
   box-shadow: inset 0 3px 0 var(--navy), var(--shadow-header);
 }
 
+.site-header .btn--primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #071d30;
+}
+
+.site-header .btn--primary:hover {
+  background: #f3c227;
+  border-color: #f3c227;
+  color: #071d30;
+}
+
 .header-bar {
   display: flex;
   align-items: center;
@@ -559,25 +571,27 @@ h3 {
 }
 
 .hero {
+  --hero-navy: #071d30;
   position: relative;
   isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: clamp(520px, 68vh, 680px);
-  padding-block: 72px;
+  min-height: clamp(468px, 58vh, 612px);
+  padding-block: clamp(40px, 5vh, 52px);
   overflow: hidden;
-  background: var(--navy-deep);
+  background: var(--hero-navy);
   color: var(--on-dark);
 }
 
 .hero__bg {
   position: absolute;
-  inset: 0;
   z-index: 0;
-  width: 100%;
+  top: 0;
+  right: 0;
+  width: 78%;
   height: 100%;
   object-fit: cover;
-  object-position: right center;
+  object-position: right top;
 }
 
 .hero__shade {
@@ -586,11 +600,12 @@ h3 {
   z-index: 1;
   background: linear-gradient(
     90deg,
-    rgba(26, 24, 56, 0.96) 0%,
-    rgba(37, 34, 80, 0.9) 28%,
-    rgba(37, 34, 80, 0.55) 48%,
-    rgba(26, 24, 56, 0.12) 68%,
-    rgba(26, 24, 56, 0) 82%
+    #071d30 0%,
+    rgba(7, 29, 48, 0.94) 16%,
+    rgba(7, 29, 48, 0.72) 34%,
+    rgba(7, 29, 48, 0.34) 52%,
+    rgba(7, 29, 48, 0.08) 70%,
+    rgba(7, 29, 48, 0) 84%
   );
 }
 
@@ -600,27 +615,30 @@ h3 {
 }
 
 .hero__copy {
-  max-width: 34rem;
+  max-width: 36rem;
 }
 
 .hero .eyebrow {
+  margin-bottom: 14px;
   color: var(--gold);
 }
 
 .hero h1 {
-  max-width: 11em;
+  max-width: 16em;
   color: var(--on-dark);
-  font-size: clamp(40px, 4.4vw, 64px);
+  font-size: clamp(32px, 2.8vw, 46px);
   font-weight: 600;
-  letter-spacing: -0.045em;
-  line-height: 1.05;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
+  text-wrap: balance;
 }
 
 .hero__copy .lede {
-  max-width: 42ch;
-  margin-top: 16px;
-  color: var(--mist);
-  font-size: 17px;
+  max-width: 46ch;
+  margin-top: 18px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.6;
 }
 
 .hero-actions {
@@ -633,27 +651,32 @@ h3 {
 .hero .btn--primary {
   background: var(--gold);
   border-color: var(--gold);
-  color: var(--navy-deep);
+  color: #071d30;
 }
 
 .hero .btn--primary:hover {
-  background: #f2c431;
-  border-color: #f2c431;
+  background: #f3c227;
+  border-color: #f3c227;
+  color: #071d30;
+}
+
+.hero .btn--secondary-light {
+  border-color: rgba(255, 255, 255, 0.78);
+}
+
+.hero .btn--secondary-light:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #fff;
 }
 
 .hero .text-link {
-  margin-top: 6px;
-  color: var(--gold);
+  margin-top: 14px;
+  color: #25d366;
+  font-weight: 600;
 }
 
 .hero .text-link:hover {
-  color: #f2c431;
-}
-
-@media (max-width: 1100px) {
-  .hero__copy {
-    max-width: 26rem;
-  }
+  color: #6ef0a0;
 }
 
 .products {
@@ -1556,32 +1579,41 @@ h3 {
   }
 }
 
+@media (max-width: 1023px) {
+  .hero__copy {
+    max-width: 24rem;
+  }
+}
+
 @media (max-width: 767px) {
   .hero {
     display: block;
     min-height: 0;
-    padding: 0 0 28px;
+    padding: 0 0 24px;
   }
 
   .hero__bg {
     position: relative;
-    height: 248px;
-    object-position: 86% center;
+    top: auto;
+    right: auto;
+    width: 100%;
+    height: clamp(188px, 52vw, 228px);
+    object-fit: cover;
+    object-position: 74% 32%;
   }
 
   .hero__shade {
     background: linear-gradient(
       180deg,
-      rgba(26, 24, 56, 0.18) 0px,
-      rgba(26, 24, 56, 0.22) 120px,
-      rgba(26, 24, 56, 0.82) 200px,
-      #1a1838 248px,
-      #1a1838 100%
+      rgba(7, 29, 48, 0.1) 0%,
+      rgba(7, 29, 48, 0.16) 46%,
+      rgba(7, 29, 48, 0.9) 82%,
+      #071d30 100%
     );
   }
 
   .hero .container {
-    margin-top: -64px;
+    margin-top: -28px;
   }
 
   .hero__copy,
@@ -1591,12 +1623,12 @@ h3 {
   }
 
   .hero h1 {
-    font-size: clamp(32px, 8.4vw, 40px);
+    font-size: clamp(26px, 7.2vw, 36px);
   }
 
   .hero__copy .lede {
     margin-top: 12px;
-    font-size: 15px;
+    font-size: clamp(14.5px, 3.7vw, 16px);
   }
 
   .hero-actions {
@@ -1606,6 +1638,10 @@ h3 {
 
   .hero-actions .btn {
     width: 100%;
+  }
+
+  .hero .text-link {
+    max-width: calc(100% - 56px);
   }
 }
 
