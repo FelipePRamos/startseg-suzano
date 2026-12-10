@@ -523,6 +523,10 @@ h3 {
   .site-nav a:not(.btn) {
     font-size: 13.5px;
   }
+
+  .why-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 @media (max-width: 1023px) {
@@ -685,7 +689,7 @@ h3 {
 
 .why-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -789,54 +793,38 @@ h3 {
   border-radius: var(--radius-panel);
 }
 
-.about-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 48px;
-  align-items: start;
+.about-intro h2 {
+  max-width: 12em;
 }
 
-.about-split .lede + .lede {
+.about-copy {
+  max-width: 68ch;
+  margin-top: 20px;
+}
+
+.about-copy .lede + .lede {
   margin-top: 14px;
 }
 
-.values-line {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  margin-top: 24px;
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.values-line li::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 8px;
-  border-radius: 50%;
-  background: var(--gold-ink);
-  transform: translateY(-1px);
-}
-
-.feature-row {
+.pillar-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  margin-top: 40px;
-  padding-top: 32px;
+  gap: 16px 24px;
+  margin: 32px 0 0;
+  padding: 28px 0 0;
   border-top: 1px solid var(--border);
+  list-style: none;
 }
 
-.feature h3 {
-  margin-bottom: 8px;
-  font-size: 22px;
-}
-
-.feature p {
-  color: var(--text-secondary);
+.pillar-row li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .why {
@@ -867,8 +855,9 @@ h3 {
   background: rgba(255, 255, 255, 0.04);
 }
 
-.why-card:nth-child(even) {
-  background: var(--navy-deep);
+.why-card--emphasis {
+  border-color: rgba(225, 174, 2, 0.7);
+  background: rgba(225, 174, 2, 0.1);
 }
 
 .why-card h3 {
@@ -1616,6 +1605,14 @@ h3 {
     margin-top: -28px;
   }
 
+  .hero .eyebrow {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    line-height: 1.45;
+  }
+
   .hero__copy,
   .hero h1,
   .hero__copy .lede {
@@ -1646,14 +1643,13 @@ h3 {
 }
 
 @media (max-width: 1023px) {
-  .about-split,
   .contact-grid,
   .footer-grid {
     grid-template-columns: 1fr;
   }
 
   .why-grid,
-  .feature-row {
+  .pillar-row {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -1695,7 +1691,7 @@ h3 {
   }
 
   .why-grid,
-  .feature-row,
+  .pillar-row,
   .choice-grid,
   .form-grid,
   .form-grid .form-grid,
