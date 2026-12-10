@@ -40,15 +40,15 @@
   --shadow-card-hover: 0 16px 40px rgba(37, 34, 80, 0.09);
   --shadow-float: 0 18px 48px rgba(37, 34, 80, 0.1);
   --shadow-header: 0 8px 24px rgba(37, 34, 80, 0.06);
-  --header-h: 84px;
-  --content-max: 1200px;
-  --gutter: clamp(32px, 6vw, 96px);
+  --header-h: 90px;
+  --content-max: 1440px;
+  --gutter: clamp(24px, 4vw, 72px);
   --section-y: 96px;
   --duration: 200ms;
   --ease: ease-out;
   --h1: clamp(42px, 4.5vw, 68px);
   --display: clamp(44px, 5.2vw, 76px);
-  --h2: clamp(32px, 3vw, 48px);
+  --h2: clamp(36px, 2.6vw, 48px);
 }
 
 @media (max-width: 1023px) {
@@ -62,7 +62,7 @@
   :root {
     --gutter: 20px;
     --section-y: 56px;
-    --h2: 30px;
+    --h2: 32px;
   }
 }
 
@@ -88,7 +88,7 @@ body {
   background: var(--canvas);
   color: var(--ink);
   font-family: var(--font);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 400;
   line-height: 1.6;
   letter-spacing: -0.01em;
@@ -97,7 +97,7 @@ body {
 
 @media (max-width: 639px) {
   body {
-    font-size: 15px;
+    font-size: 16px;
   }
 }
 
@@ -201,10 +201,10 @@ a:where(:link, :visited) {
 .eyebrow {
   margin: 0 0 12px;
   color: var(--gold-ink);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.07em;
-  line-height: 1.3;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
@@ -236,6 +236,7 @@ h3 {
 .lede,
 .section-head .lede {
   color: var(--text-secondary);
+  line-height: 1.6;
 }
 
 .section {
@@ -243,13 +244,14 @@ h3 {
 }
 
 .section-head {
-  max-width: 680px;
-  margin: 0 auto 48px;
+  max-width: 46rem;
+  margin: 0 auto 56px;
   text-align: center;
 }
 
 .section-head .lede {
-  margin-top: 16px;
+  margin-top: 18px;
+  font-size: 18px;
 }
 
 .icon {
@@ -296,11 +298,11 @@ h3 {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 48px;
   padding: 0 22px;
   border: 1px solid transparent;
   border-radius: var(--radius-button);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1;
@@ -357,7 +359,7 @@ h3 {
   min-height: 44px;
   margin-top: 4px;
   color: var(--gold-ink);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   text-decoration: none;
 }
@@ -387,6 +389,8 @@ h3 {
 }
 
 .site-header .btn--primary {
+  min-height: 48px;
+  padding-inline: 22px;
   background: var(--gold);
   border-color: var(--gold);
   color: #071d30;
@@ -416,7 +420,7 @@ h3 {
 
 .brand__logo {
   display: block;
-  height: 64px;
+  height: 72px;
   width: auto;
   max-width: min(280px, 58vw);
   object-fit: contain;
@@ -489,12 +493,12 @@ h3 {
 .site-nav ul {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 26px;
 }
 
 .site-nav a:not(.btn) {
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -511,25 +515,21 @@ h3 {
   text-decoration-color: var(--gold);
 }
 
-@media (max-width: 1180px) and (min-width: 1024px) {
-  .site-nav {
-    gap: 16px;
-  }
-
-  .site-nav ul {
-    gap: 14px;
-  }
-
-  .site-nav a:not(.btn) {
-    font-size: 13.5px;
-  }
-
+@media (max-width: 1359px) {
   .why-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1279px) {
+  :root {
+    --header-h: 76px;
+  }
+
+  .brand__logo {
+    height: 56px;
+  }
+
   .nav-toggle {
     display: inline-grid;
   }
@@ -566,7 +566,7 @@ h3 {
   .site-nav ul a {
     display: flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 48px;
   }
 
   .site-nav .btn {
@@ -619,7 +619,7 @@ h3 {
 }
 
 .hero__copy {
-  max-width: 36rem;
+  max-width: 40rem;
 }
 
 .hero .eyebrow {
@@ -628,20 +628,20 @@ h3 {
 }
 
 .hero h1 {
-  max-width: 16em;
+  max-width: 13em;
   color: var(--on-dark);
-  font-size: clamp(32px, 2.8vw, 46px);
+  font-size: clamp(36px, 4vw, 64px);
   font-weight: 600;
   letter-spacing: -0.03em;
-  line-height: 1.14;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
 .hero__copy .lede {
-  max-width: 46ch;
-  margin-top: 18px;
+  max-width: 42ch;
+  margin-top: 22px;
   color: rgba(255, 255, 255, 0.88);
-  font-size: clamp(15px, 1.15vw, 17px);
+  font-size: clamp(17px, 1.15vw, 20px);
   line-height: 1.6;
 }
 
@@ -649,7 +649,12 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 28px;
+  margin-top: 32px;
+}
+
+.hero .btn {
+  min-height: 52px;
+  padding-inline: 24px;
 }
 
 .hero .btn--primary {
@@ -674,7 +679,7 @@ h3 {
 }
 
 .hero .text-link {
-  margin-top: 14px;
+  margin-top: 18px;
   color: #25d366;
   font-weight: 600;
 }
@@ -690,7 +695,7 @@ h3 {
 .why-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+  gap: 28px;
 }
 
 .product-grid {
@@ -709,8 +714,8 @@ h3 {
 
 .product-card {
   display: grid;
-  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
-  gap: 28px 40px;
+  grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
+  gap: 32px 48px;
   align-items: center;
   min-height: 100%;
   padding: 32px;
@@ -767,7 +772,7 @@ h3 {
   margin-top: auto;
   padding-top: 20px;
   color: var(--gold-ink);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   text-decoration: none;
 }
@@ -789,28 +794,39 @@ h3 {
 }
 
 .about-panel {
-  padding: 48px;
+  padding: 56px;
   border-radius: var(--radius-panel);
 }
 
 .about-intro h2 {
-  max-width: 12em;
+  max-width: 11em;
 }
 
 .about-copy {
-  max-width: 68ch;
+  max-width: 62ch;
   margin-top: 20px;
 }
 
+.about-copy .lede {
+  font-size: 18px;
+  line-height: 1.65;
+}
+
 .about-copy .lede + .lede {
-  margin-top: 14px;
+  margin-top: 16px;
+}
+
+.about-copy .lede:nth-child(3) {
+  padding-left: 16px;
+  border-left: 3px solid var(--gold-ink);
+  color: var(--ink);
 }
 
 .pillar-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px 24px;
-  margin: 32px 0 0;
+  gap: 16px;
+  margin: 36px 0 0;
   padding: 28px 0 0;
   border-top: 1px solid var(--border);
   list-style: none;
@@ -819,12 +835,52 @@ h3 {
 .pillar-row li {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
+  padding: 18px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--canvas);
   color: var(--ink);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.02em;
+}
+
+.pillar-row .icon-badge {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 0;
+  flex: none;
+}
+
+.pillar-row .icon {
+  width: 26px;
+  height: 26px;
+}
+
+@media (min-width: 1024px) {
+  .about-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+    column-gap: 64px;
+    align-items: center;
+  }
+
+  .about-copy {
+    margin-top: 18px;
+  }
+
+  .pillar-row {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-content: center;
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+  }
 }
 
 .why {
@@ -849,10 +905,20 @@ h3 {
 }
 
 .why-card {
-  padding: 28px;
+  padding: 32px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-card);
   background: rgba(255, 255, 255, 0.04);
+}
+
+.why .icon-badge {
+  width: 56px;
+  height: 56px;
+}
+
+.why .icon-badge .icon {
+  width: 28px;
+  height: 28px;
 }
 
 .why-card--emphasis {
@@ -861,9 +927,31 @@ h3 {
 }
 
 .why-card h3 {
-  margin-bottom: 8px;
+  margin-bottom: 12px;
   color: var(--on-dark);
-  font-size: 22px;
+  font-size: 24px;
+}
+
+.why-card p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.quote,
+.contact,
+.site-footer,
+.legal {
+  font-size: 16px;
+}
+
+.quote .btn,
+.contact .btn {
+  min-height: 44px;
+  font-size: 15px;
+}
+
+.quote .section-head .lede {
+  font-size: 16px;
 }
 
 .quote {
@@ -1182,7 +1270,7 @@ h3 {
 }
 
 .accordion {
-  max-width: 860px;
+  max-width: 920px;
   margin: 0 auto;
 }
 
@@ -1196,13 +1284,13 @@ h3 {
   justify-content: space-between;
   gap: 16px;
   width: 100%;
-  min-height: 64px;
-  padding: 18px 24px;
+  min-height: 76px;
+  padding: 22px 28px;
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--surface);
   color: var(--ink);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.02em;
   text-align: left;
@@ -1220,8 +1308,8 @@ h3 {
 
 .accordion__symbol {
   position: relative;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   flex: none;
 }
 
@@ -1234,17 +1322,17 @@ h3 {
 }
 
 .accordion__symbol::before {
-  top: 9px;
+  top: 11px;
   left: 3px;
-  width: 14px;
-  height: 1.5px;
+  width: 18px;
+  height: 2px;
 }
 
 .accordion__symbol::after {
   top: 3px;
-  left: 9px;
-  width: 1.5px;
-  height: 14px;
+  left: 11px;
+  width: 2px;
+  height: 18px;
   transition: transform var(--duration) var(--ease);
 }
 
@@ -1253,7 +1341,9 @@ h3 {
 }
 
 .accordion__panel {
-  padding: 0 24px 20px;
+  padding: 0 28px 24px;
+  font-size: 17px;
+  line-height: 1.65;
   border: 1px solid var(--border);
   border-top: 0;
   border-radius: 0 0 var(--radius-card) var(--radius-card);
@@ -1624,8 +1714,8 @@ h3 {
   }
 
   .hero__copy .lede {
-    margin-top: 12px;
-    font-size: clamp(14.5px, 3.7vw, 16px);
+    margin-top: 14px;
+    font-size: 16px;
   }
 
   .hero-actions {
@@ -1681,6 +1771,18 @@ h3 {
 @media (max-width: 639px) {
   .section-head {
     margin-bottom: 32px;
+  }
+
+  .section-head .lede,
+  .about-copy .lede,
+  .why-card p,
+  .accordion__panel {
+    font-size: 16px;
+  }
+
+  .accordion__button {
+    min-height: 64px;
+    font-size: 16px;
   }
 
   .hero-actions .btn,
