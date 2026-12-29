@@ -12,9 +12,9 @@
 window.StartSeg = {
   config: {
     companyName: "StartSeg",
-    whatsappNumber: "5511940362012",
-    whatsappDisplay: "(11) 94036-2012",
-    email: "contato@startseg.com.br",
+    whatsappNumber: "5511978245030",
+    whatsappDisplay: "(11) 97824-5030",
+    email: "marcos.santasofia@startsegcorretora.com.br",
     cnpj: "44.176.117/0001-04",
     quoteEndpoint: "",
     contactEndpoint: "",

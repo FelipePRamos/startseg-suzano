@@ -7,7 +7,7 @@
   app.quoteMessage = function (categoryLabel, lines, intent) {
     const pedido =
       intent === "informacoes"
-        ? "quero informações sobre o " + categoryLabel
+        ? "quero informações sobre " + (categoryLabel.indexOf("Swile") === 0 ? "" : "o ") + categoryLabel
         : "quero uma cotação de " + categoryLabel;
     const intro = "Olá! Vim pelo site da " + app.config.companyName + " e " + pedido + ".";
     if (!lines || !lines.length) return intro;

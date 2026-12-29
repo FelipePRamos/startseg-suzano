@@ -4,7 +4,8 @@
     residencial: "cotacao",
     empresarial: "cotacao",
     "plano-saude": "cotacao",
-    cartao: "informacoes"
+    cartao: "informacoes",
+    swile: "informacoes"
   };
 
   const categories = {
@@ -67,8 +68,8 @@
         full: true,
         options: [
           { value: "individual", label: "Individual" },
-          { value: "familiar", label: "Familiar" },
-          { value: "empresarial", label: "Empresarial" }
+          { value: "adesao", label: "Adesão" },
+          { value: "empresa", label: "Empresa" }
         ]
       }
     ],
@@ -80,12 +81,40 @@
         empty: "Selecione para quem é o cartão.",
         options: [
           { value: "individual", label: "Individual" },
-          { value: "familiar", label: "Familiar" }
+          { value: "familiar", label: "Familiar" },
+          { value: "empresa", label: "Empresa" }
         ]
       },
       { name: "pessoas", label: "Quantidade de pessoas", empty: "Informe quantas pessoas serão incluídas.", mask: "digits", maxdigits: 2, validate: "people", inputmode: "numeric" }
+    ],
+    swile: [
+      { name: "empresa", label: "Nome da Empresa", empty: "Informe o nome da empresa.", full: true, autocomplete: "organization" },
+      { name: "vidas", label: "Quantidade de vida", empty: "Informe a quantidade de vidas.", mask: "digits", maxdigits: 4, validate: "vidas", inputmode: "numeric" }
     ]
   };
+
+  const sharedCopy = {
+    padrao: {
+      nome: { label: "Nome completo", empty: "Informe seu nome completo." },
+      telefone: { label: "Telefone / WhatsApp", empty: "Informe um telefone com DDD." },
+      email: { label: "E-mail", empty: "Informe seu e-mail." }
+    },
+    swile: {
+      nome: { label: "Nome de contato", empty: "Informe o nome de contato." },
+      telefone: { label: "Celular / telefone", empty: "Informe um celular ou telefone com DDD." },
+      email: { label: "E-mail de contato", empty: "Informe o e-mail de contato." }
+    }
+  };
+
+  function setSharedCopy(id) {
+    const copy = id === "swile" ? sharedCopy.swile : sharedCopy.padrao;
+    Object.keys(copy).forEach(function (key) {
+      const input = document.getElementById("cotacao-" + key);
+      const label = document.querySelector("label[for='cotacao-" + key + "']");
+      if (label && label.childNodes[0]) label.childNodes[0].textContent = copy[key].label + " ";
+      if (input) input.setAttribute("data-empty", copy[key].empty);
+    });
+  }
 
   function renderField(field) {
     const id = "cotacao-" + field.name;
@@ -178,6 +207,11 @@
         return "Informe um número de pessoas entre 1 e 30.";
       }
     }
+    if (field.dataset.validate === "vidas") {
+      if (!/^\d{1,4}$/.test(value) || Number(value) < 1) {
+        return "Informe a quantidade de vidas.";
+      }
+    }
     if (field.dataset.validate === "futureDate") {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return "Informe uma data válida.";
       if (value < app.forms.todayISO()) return "Informe uma data de ida a partir de hoje.";
@@ -205,6 +239,7 @@
     const note = document.getElementById("cotacao-selecao");
     const fields = categories[id] || [];
     specific.innerHTML = fields.map(renderField).join("");
+    setSharedCopy(id);
     details.hidden = false;
     const radio = selectedRadio(form);
     note.hidden = false;
